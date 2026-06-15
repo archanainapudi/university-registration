@@ -1,0 +1,14 @@
+# Core app
+streamlit>=1.38
+pandas>=2.0
+plotly>=5.20
+
+# SQL warehouse connectivity (Databricks Apps OAuth pattern)
+databricks-sql-connector>=3.4
+databricks-sdk>=0.30
+pyarrow>=14.0
+
+# AI assistant agent (Mosaic AI Agent Framework / LangGraph pattern)
+langchain-core>=0.3
+langchain-community>=0.3
+langgraph>=0.2

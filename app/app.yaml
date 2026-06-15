@@ -1,0 +1,24 @@
+# Databricks App configuration.
+#
+# This tells the Databricks Apps runtime how to start the app and which
+# resources (declared separately in the app's "Resources" tab in the UI, or
+# via the Apps API / databricks.yml) get mapped into environment variables
+# for the running container.
+#
+# Resources to attach to this app (configure via the Apps UI -> Resources,
+# or `databricks apps deployments create` with a resources spec):
+#   1. A SQL warehouse, with permission "Can use" granted to the app's
+#      service principal -> exposed here as DATABRICKS_WAREHOUSE_ID.
+#   2. A model serving endpoint for the AI assistant (e.g. a Foundation
+#      Model API endpoint such as databricks-meta-llama-3-3-70b-instruct),
+#      with "Can query" granted to the app's service principal.
+#
+# Business users only need "Can Use" on the App itself - they never need
+# direct access to the SQL warehouse, the serving endpoint, or the
+# underlying notebooks/gold tables.
+
+command: ["streamlit", "run", "app.py"]
+
+env:
+  - name: "DATABRICKS_WAREHOUSE_ID"
+    valueFrom: "sql_warehouse"
